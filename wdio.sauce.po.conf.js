@@ -21,10 +21,9 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        './features/**/*.feature'
+        './features/selecionar_produto.feature',
+        './features/adicionar_produto_carrinho.feature'
     ],
-    // Patterns to exclude.
-    exclude: ['./features/**/login.feature'],
     //
     // ============
     // Capabilities
