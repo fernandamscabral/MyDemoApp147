@@ -1,4 +1,5 @@
 import { Given, Then, When } from "@wdio/cucumber-framework";
+import { cartPage } from "../../pageobjects/mda/cart.page";
 import { headerComponent } from "../../pageobjects/mda/header.component";
 import { productsPage } from "../../pageobjects/mda/products.page";
 import { productDetailsPage } from "../../pageobjects/mda/product_details.page";
@@ -42,4 +43,24 @@ Then("o indicador do carrinho deve exibir {int}", async (quantidade) => {
 
 When("acesso o carrinho", async () => {
     await headerComponent.acessarCarrinho();
+});
+
+Then("devo visualizar a página {string}", async (titulo) => {
+    await expect(cartPage.lbl_titulo_pagina).toHaveText(titulo);
+});
+
+Then("o nome do produto no carrinho deve ser {string}", async (nome) => {
+    await expect(cartPage.lbl_nome_produto).toHaveText(nome);
+});
+
+Then("o preço unitário no carrinho deve ser {string}", async (preco) => {
+    await expect(cartPage.lbl_preco_unitario).toHaveText(preco);
+});
+
+Then("a quantidade do produto no carrinho deve ser {int}", async (quantidade) => {
+    await expect(cartPage.lbl_quantidade_produto).toHaveText(String(quantidade));
+});
+
+Then("o preço total da compra deve ser {string}", async (total) => {
+    await expect(cartPage.lbl_preco_total).toHaveText(total);
 });
