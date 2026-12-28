@@ -44,10 +44,11 @@ async function main () {
     .move({ duration: 1000, x: 623, y: 847 })
     .up({ button: 0 })
     .perform();
-  await driver.deleteSession();
 
   const lbl_preco_produto = await driver.$("id:com.saucelabs.mydemoapp.android:id/priceTV");
   await expect(await lbl_preco_produto.getText()).toEqual("$ 29.99"); // transformamos o clique em uma validação
+
+  await driver.deleteSession();
 }
  
 main().catch(console.log);
