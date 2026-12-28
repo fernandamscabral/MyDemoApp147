@@ -28,6 +28,14 @@ Then("o {string}", async (preco_produto) => {
     await expect(lbl_preco_produto).toHaveText(preco_produto);
 });
 
+When("seleciono a quantidade {int}", async (quantidade) => {
+    await productDetailsPage.selecionarQuantidade(quantidade);
+});
+
+When("adiciono o produto ao carrinho", async () => {
+    await productDetailsPage.adicionarAoCarrinho();
+});
+
 Then("o indicador do carrinho deve exibir {int}", async (quantidade) => {
     await expect(headerComponent.lbl_quantidade_carrinho).toHaveText(String(quantidade));
 });
